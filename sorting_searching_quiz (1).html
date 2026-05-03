@@ -1,0 +1,225 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+#app{padding:1rem 0;max-width:720px;margin:0 auto}
+.header{text-align:center;margin-bottom:1.5rem}
+.header h1{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.header p{font-size:14px;color:var(--color-text-secondary);margin-top:6px}
+.progress-bar{height:6px;background:var(--color-border-tertiary);border-radius:3px;margin:1rem 0;overflow:hidden}
+.progress-fill{height:100%;background:#1D9E75;border-radius:3px;transition:width 0.4s}
+.stats{display:flex;gap:12px;margin-bottom:1rem}
+.stat{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.stat-num{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.question-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.q-meta{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 10px;border-radius:var(--border-radius-md);font-weight:500}
+.badge-easy{background:#EAF3DE;color:#3B6D11}
+.badge-medium{background:#FAEEDA;color:#854F0B}
+.badge-hard{background:#FAECE7;color:#993C1D}
+.badge-topic{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.q-num{font-size:13px;color:var(--color-text-secondary)}
+.q-text{font-size:15px;color:var(--color-text-primary);line-height:1.6;margin-bottom:14px;font-weight:500}
+.code-block{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 14px;font-family:var(--font-mono);font-size:13px;color:var(--color-text-primary);margin-bottom:14px;white-space:pre-wrap;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);cursor:pointer;transition:all 0.15s;background:var(--color-background-primary)}
+.opt:hover{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+.opt-letter{width:22px;height:22px;border-radius:50%;background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0;margin-top:1px}
+.opt-text{font-size:14px;color:var(--color-text-primary);line-height:1.5}
+.opt.correct{background:#EAF3DE;border-color:#639922}
+.opt.correct .opt-letter{background:#639922;color:#fff}
+.opt.wrong{background:#FCEBEB;border-color:#E24B4A}
+.opt.wrong .opt-letter{background:#E24B4A;color:#fff}
+.opt.disabled{cursor:default;pointer-events:none}
+.explanation{margin-top:14px;padding:12px 14px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:3px solid #1D9E75}
+.explanation h4{font-size:13px;font-weight:500;color:#0F6E56;margin-bottom:8px}
+.explanation p{font-size:13px;color:var(--color-text-primary);line-height:1.6;margin-bottom:6px}
+.explanation p:last-child{margin-bottom:0}
+.explanation .step{display:flex;gap:8px;margin-bottom:6px;font-size:13px;color:var(--color-text-primary)}
+.explanation .step-num{background:#1D9E75;color:#fff;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px}
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;gap:8px}
+.btn{padding:9px 18px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;cursor:pointer;transition:all 0.15s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn:active{transform:scale(0.98)}
+.btn-primary{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.btn-primary:hover{background:#085041}
+.filter-row{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border:0.5px solid var(--color-border-tertiary);border-radius:999px;background:var(--color-background-primary);color:var(--color-text-secondary);font-size:13px;cursor:pointer;transition:all 0.15s}
+.filter-btn:hover{background:var(--color-background-secondary)}
+.filter-btn.active{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.score-card{text-align:center;padding:2rem;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.score-big{font-size:56px;font-weight:500;color:#1D9E75}
+.score-label{font-size:16px;color:var(--color-text-secondary);margin-top:4px}
+.grade{font-size:24px;font-weight:500;margin:12px 0;color:var(--color-text-primary)}
+.hidden{display:none}
+</style>
+
+<h2 class="sr-only">แบบฝึกข้อสอบ Sorting & Searching Algorithms — 50 ข้อ</h2>
+<div id="app">
+  <div class="header">
+    <h1>Searching & Sorting Algorithms</h1>
+    <p>ข้อสอบเตรียมสอบจริง — 50 ข้อ จากง่ายไปยาก</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="s-current">0</div><div class="stat-label">ตอบแล้ว</div></div>
+    <div class="stat"><div class="stat-num" id="s-correct" style="color:#1D9E75">0</div><div class="stat-label">ถูก</div></div>
+    <div class="stat"><div class="stat-num" id="s-wrong" style="color:#E24B4A">0</div><div class="stat-label">ผิด</div></div>
+    <div class="stat"><div class="stat-num" id="s-pct">0%</div><div class="stat-label">คะแนน</div></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  <div class="filter-row" id="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all')">ทั้งหมด (50)</button>
+    <button class="filter-btn" onclick="setFilter('easy')">ง่าย</button>
+    <button class="filter-btn" onclick="setFilter('medium')">ปานกลาง</button>
+    <button class="filter-btn" onclick="setFilter('hard')">ยาก</button>
+    <button class="filter-btn" onclick="setFilter('searching')">Searching</button>
+    <button class="filter-btn" onclick="setFilter('sorting')">Sorting</button>
+  </div>
+  <div id="quiz-area"></div>
+</div>
+
+<script>
+const QUESTIONS=[
+{id:1,level:'easy',topic:'searching',q:'Linear Search คืออะไร?',code:'',opts:['ค้นหาโดยเปรียบเทียบทุก element ทีละตัวตั้งแต่ต้นจนจบ','ค้นหาโดยแบ่งครึ่ง array ทุกรอบ','ค้นหาด้วยการเรียงลำดับก่อนแล้วค้น','ค้นหาโดยใช้ Hash Table'],ans:0,exp:{title:'Linear Search = ค้นทีละตัว',steps:['เริ่มจาก index 0 ไปถึง index n-1','เปรียบเทียบแต่ละ element กับ target','ถ้าเจอ → return index, ถ้าไม่เจอจนหมด → return -1','ไม่จำเป็นต้องเรียงลำดับก่อน']},note:'Time Complexity: O(n) — ต้องดูทุก element ในกรณีแย่สุด'},
+{id:2,level:'easy',topic:'searching',q:'Binary Search ต้องการเงื่อนไขอะไรก่อนใช้งาน?',code:'',opts:['Array ต้องมีขนาดใหญ่กว่า 100','Array ต้องเรียงลำดับ (sorted) แล้วเท่านั้น','Array ต้องเป็นตัวเลขเท่านั้น','Array ต้องไม่มี duplicate'],ans:1,exp:{title:'Binary Search ต้องการ Sorted Array',steps:['ถ้า array ไม่เรียง → Binary Search ให้ผลผิด!','เช่น arr=[3,1,2], หา 2 → mid=1 เจอ แต่ถ้าไม่เจออาจข้ามไป','เรียงก่อน: O(n log n) แล้วค่อย Binary Search: O(log n)','หรือใช้ Linear Search ถ้า array ไม่เรียง']},note:'กฎข้อแรกของ Binary Search: array ต้องเรียงแล้วเสมอ'},
+{id:3,level:'easy',topic:'searching',q:'Linear Search มี Time Complexity เท่าไร?',code:'',opts:['O(1)','O(log n)','O(n)','O(n²)'],ans:2,exp:{title:'Linear Search = O(n)',steps:['Best case: O(1) — เจอ element แรก','Average case: O(n/2) = O(n)','Worst case: O(n) — หาไม่เจอหรือ element อยู่ท้ายสุด','ต้องดู element ทุกตัวในกรณีแย่สุด → proportional กับ n']},note:'O(n) หมายถึงเวลาเพิ่มตามสัดส่วนจำนวนข้อมูล'},
+{id:4,level:'easy',topic:'sorting',q:'Bubble Sort ทำงานอย่างไร?',code:'',opts:['แบ่งครึ่ง array แล้ว sort แต่ละครึ่ง','เลือก pivot แล้วแบ่ง array','เปรียบเทียบ element ติดกันแล้ว swap ถ้าลำดับผิด','นับความถี่แต่ละค่าแล้วจัดลำดับ'],ans:2,exp:{title:'Bubble Sort — เปรียบเทียบทีละคู่',steps:['Loop ผ่าน array หลายรอบ','แต่ละรอบ: เปรียบเทียบ arr[i] กับ arr[i+1]','ถ้า arr[i] > arr[i+1] → swap','ทำจนไม่มี swap เกิดขึ้น → เรียงแล้ว']},note:'Worst & Average: O(n²), Best: O(n) — ไม่เหมาะกับข้อมูลขนาดใหญ่'},
+{id:5,level:'easy',topic:'sorting',q:'Merge Sort ใช้หลักการใด?',code:'',opts:['Greedy Algorithm','Divide and Conquer','Dynamic Programming','Backtracking'],ans:1,exp:{title:'Merge Sort = Divide and Conquer',steps:['Divide: แบ่ง array เป็น 2 ส่วนเท่าๆ กัน จนเหลือ 1 element','Conquer: sort แต่ละส่วน (recursive)','Combine: รวม (merge) ส่วนที่ sort แล้วกลับเข้าด้วยกัน','ทุก level ของ recursion ใช้เวลา O(n) → รวม O(n log n)']},note:'Time: O(n log n) ทุก case — Space: O(n) สำหรับ temporary array'},
+{id:6,level:'easy',topic:'searching',q:'ถ้า array ไม่ได้เรียงลำดับ ควรใช้ algorithm ใด?',code:'',opts:['Binary Search','Quick Sort แล้ว Binary Search','Linear Search','Radix Sort'],ans:2,exp:{title:'Array ไม่เรียง → ใช้ Linear Search',steps:['Binary Search ต้องการ sorted array — ใช้ไม่ได้','Sort ก่อน: O(n log n) แล้วค้น: O(log n) รวม O(n log n)','Linear Search: O(n) — ง่ายกว่าและเร็วกว่าถ้าค้นแค่ครั้งเดียว','ถ้าค้นหลายครั้ง: Sort ครั้งเดียว แล้ว Binary Search ทุกครั้ง']},note:'Rule of thumb: ค้น 1 ครั้ง → Linear, ค้นหลายครั้ง → Sort+Binary'},
+{id:7,level:'easy',topic:'sorting',q:'Quick Sort เลือก "pivot" เพื่ออะไร?',code:'',opts:['เป็น element ที่เล็กที่สุดใน array','เป็นจุดแบ่ง array ออกเป็น 2 ส่วน (น้อยกว่า/มากกว่า pivot)','เป็น element ที่จะถูกเรียงก่อนเสมอ','เป็น index ตรงกลาง array'],ans:1,exp:{title:'Pivot = จุดแบ่งใน Quick Sort',steps:['เลือก pivot (ตัวใดก็ได้ เช่น ตัวสุดท้าย)','Partition: ย้าย element < pivot ไปซ้าย, > pivot ไปขวา','pivot อยู่ตำแหน่งที่ถูกต้องแล้ว','เรียก Quick Sort แบบ recursive กับซ้าย-ขวา']},note:'การเลือก pivot ที่ดี → แบ่งสมดุล → O(n log n), pivot แย่ → O(n²)'},
+{id:8,level:'easy',topic:'sorting',q:'Counting Sort เหมาะกับข้อมูลแบบใด?',code:'',opts:['ตัวเลขทศนิยม','ตัวเลขจำนวนเต็มที่มีช่วงค่าไม่กว้างมาก','ข้อมูลสตริงทุกประเภท','Array ที่มีข้อมูลหลายล้านตัว'],ans:1,exp:{title:'Counting Sort เหมาะกับ Integer ช่วงแคบ',steps:['นับความถี่แต่ละค่าใน count array','ต้องรู้ range ของข้อมูล (min, max)','ถ้า range = k, ใช้ space O(k)','Time: O(n+k) — เร็วมากถ้า k ไม่ใหญ่']},note:'ไม่เหมาะถ้าค่าข้อมูลต่างกันมาก เช่น [1, 1000000]'},
+{id:9,level:'medium',topic:'searching',q:'Binary Search มี Time Complexity เท่าไร และทำไม?',code:'',opts:['O(n) เพราะดูทุก element','O(log n) เพราะแบ่งครึ่ง array ทุกรอบ','O(n log n) เพราะต้องเรียงก่อน','O(1) เพราะเข้าถึงตรงๆ'],ans:1,exp:{title:'Binary Search = O(log n) เพราะ Halving',steps:['แต่ละรอบ: ตัด array ออกครึ่งหนึ่ง','n → n/2 → n/4 → ... → 1','จำนวนรอบ = log₂(n)','ตัวอย่าง: n=1024 → รอบสูงสุด 10 รอบ (log₂1024=10)']},note:'พิสูจน์: ถ้าแบ่งครึ่ง k ครั้ง → n/2^k = 1 → k = log₂(n)'},
+{id:10,level:'medium',topic:'searching',q:'ใน array [2,5,8,12,16,23,38,56,72,91] ค้นหา 23 ด้วย Binary Search ต้องกี่รอบ?',code:'arr = [2,5,8,12,16,23,38,56,72,91]\nhา 23',opts:['1 รอบ','2 รอบ','3 รอบ','4 รอบ'],ans:1,exp:{title:'Trace Binary Search หา 23',steps:['รอบ 1: low=0,high=9 → mid=4 → arr[4]=16 < 23 → low=5','รอบ 2: low=5,high=9 → mid=7 → arr[7]=56 > 23 → high=6','รอบ 3: low=5,high=6 → mid=5 → arr[5]=23 ✓ เจอแล้ว!','ใช้ 3 รอบ (ไม่ใช่ 2)']},note:'n=10 → log₂(10) ≈ 3.32 → สูงสุด 4 รอบ, กรณีนี้ใช้ 3 รอบ'},
+{id:11,level:'medium',topic:'searching',q:'Binary Search แบบ Recursive vs Iterative ต่างกันอย่างไร?',code:'',opts:['Recursive เร็วกว่า O(1)','ผลลัพธ์เหมือนกัน แต่ Recursive ใช้ Stack space O(log n)','Iterative ผิดพลาดบ่อยกว่า','Recursive ใช้ได้กับ unsorted array'],ans:1,exp:{title:'Recursive vs Iterative — ผลเหมือนกัน Space ต่าง',steps:['Time Complexity: เหมือนกัน O(log n) ทั้งคู่','Iterative Space: O(1) — ใช้แค่ตัวแปร low, mid, high','Recursive Space: O(log n) — แต่ละ recursive call ใช้ stack frame','ในทางปฏิบัติ: Iterative ประหยัด memory กว่าเล็กน้อย']},note:'สำหรับ array ใหญ่มาก Recursive อาจเกิด Stack Overflow'},
+{id:12,level:'medium',topic:'sorting',q:'Quick Sort มี worst case เมื่อใด?',code:'',opts:['Array เรียงสมบูรณ์แล้ว (ascending/descending)','Array มีค่าซ้ำกันทั้งหมด','Array มีขนาดเป็นเลขคู่','เลือก pivot เป็น element กลาง'],ans:0,exp:{title:'Quick Sort Worst Case = Already Sorted',steps:['ถ้า pivot = ตัวสุดท้าย และ array เรียงแล้ว','Partition แบ่งเป็น [] และ [n-1 elements] เสมอ','ต้องเรียก recursive n ครั้ง','แต่ละครั้ง O(n) → รวม O(n²)']},note:'แก้ได้ด้วย Random Pivot หรือ Median-of-Three Pivot → O(n log n) average'},
+{id:13,level:'medium',topic:'searching',q:'Binary Search หาใน array [1,3,5,7,9] ค้นหา 6 (ไม่มี) จะคืนค่าอะไร?',code:'arr = [1,3,5,7,9]\nหา 6 (ไม่มีใน array)',opts:['คืน 0','คืน -1 (not found)','คืน 5 (ค่าที่ใกล้ที่สุด)','Program crash'],ans:1,exp:{title:'ไม่เจอ → return -1',steps:['รอบ 1: mid=2, arr[2]=5 < 6 → low=3','รอบ 2: mid=3, arr[3]=7 > 6 → high=2','ตอนนี้ low(3) > high(2) → หยุด loop','return -1 (convention สากล สำหรับ "not found")']},note:'Edge case สำคัญ: ต้องจัดการ not found เสมอ ก่อน access index'},
+{id:14,level:'medium',topic:'sorting',q:'Merge Sort กับ Quick Sort ต่างกันอย่างไรใน worst case?',code:'',opts:['Merge Sort worst = O(n²), Quick Sort worst = O(n log n)','Merge Sort worst = O(n log n), Quick Sort worst = O(n²)','ทั้งคู่ worst = O(n log n)','ทั้งคู่ worst = O(n²)'],ans:1,exp:{title:'Merge Sort ดีกว่าใน Worst Case',steps:['Merge Sort: ทุก case = O(n log n) (guaranteed)','Quick Sort: Average = O(n log n), Worst = O(n²)','Merge Sort ใช้ space O(n) สำหรับ temp array','Quick Sort: space O(log n) average (recursive stack)']},note:'ในทางปฏิบัติ Quick Sort มักเร็วกว่าเพราะ cache-friendly แม้ worst case แย่กว่า'},
+{id:15,level:'medium',topic:'sorting',q:'Radix Sort ทำงานอย่างไร?',code:'',opts:['เรียงโดยเปรียบเทียบค่าทั้งหมด','เรียงตามหลักตัวเลข (หลักหน่วย → สิบ → ร้อย) ทีละหลัก','แบ่งครึ่งแล้วเรียงแต่ละครึ่ง','นับความถี่แล้วเรียง'],ans:1,exp:{title:'Radix Sort — เรียงทีละหลัก',steps:['เริ่มจาก Least Significant Digit (LSD) ไป Most Significant','แต่ละรอบใช้ Stable Sort (เช่น Counting Sort) เรียงตามหลักนั้น','ทำ d รอบ (d = จำนวนหลักของตัวเลขใหญ่สุด)','Time: O(d × (n+k)) ≈ O(n) ถ้า d และ k คงที่']},note:'ตัวอย่าง: [170,45,75,90,2,802,24] → เรียงหลักหน่วย → สิบ → ร้อย'},
+{id:16,level:'medium',topic:'searching',q:'array ขนาด 1,000,000 ค้นหาด้วย Linear Search vs Binary Search ต่างกันกี่รอบ?',code:'n = 1,000,000',opts:['Linear: 1,000,000, Binary: 20 (log₂ 1M ≈ 20)','Linear: 1,000,000, Binary: 1,000 (√n)','Linear: 500,000, Binary: 10','ทั้งคู่เท่ากัน'],ans:0,exp:{title:'Linear O(n) vs Binary O(log n) — ต่างมาก!',steps:['Linear worst case: 1,000,000 รอบ','Binary: log₂(1,000,000) = 19.93 ≈ 20 รอบ','ต่างกัน 50,000 เท่า!','นี่คือเหตุผลที่ O(log n) สำคัญมากสำหรับข้อมูลขนาดใหญ่']},note:'log₂(2^20) = 20, 2^20 = 1,048,576 ≈ 1 ล้าน'},
+{id:17,level:'medium',topic:'sorting',q:'Counting Sort มี Time Complexity เท่าใด (n = จำนวนข้อมูล, k = range)?',code:'',opts:['O(n log n)','O(n + k)','O(nk)','O(k log k)'],ans:1,exp:{title:'Counting Sort = O(n + k)',steps:['Phase 1: นับความถี่ O(n)','Phase 2: สะสม count O(k)','Phase 3: วาง element ลง output O(n)','รวม: O(n + k) — เป็น Linear time!']},note:'ถ้า k = O(n) → รวมเป็น O(n) เร็วกว่า comparison-based sort ทุกตัว'},
+{id:18,level:'medium',topic:'searching',q:'จะใช้ Binary Search กับ Linked List ได้ไหม?',code:'',opts:['ได้ เพราะเรียงลำดับได้','ไม่ได้ เพราะ Linked List ไม่มี random access O(1)','ได้ แต่ต้อง sort ก่อน','ได้เสมอ ทุก data structure'],ans:1,exp:{title:'Binary Search ต้องการ Random Access',steps:['Binary Search ต้องเข้าถึง arr[mid] ใน O(1)','Array: arr[mid] = O(1) ✓','Linked List: ต้อง traverse ถึง mid = O(n)','ถ้าใช้กับ Linked List: รวมเป็น O(n log n) ซึ่งแย่กว่า Linear Search']},note:'Binary Search เหมาะกับ Array หรือ data structure ที่มี O(1) random access'},
+{id:19,level:'hard',topic:'searching',q:'พิสูจน์ว่า Binary Search = O(log n): ถ้า array มีขนาด n หลังจาก k รอบ array เหลือขนาดเท่าใด?',code:'',opts:['n - k','n / k','n / 2^k','n × 0.5^k'],ans:2,exp:{title:'การพิสูจน์ O(log n) ด้วยคณิตศาสตร์',steps:['รอบที่ 0: ขนาด n','รอบที่ 1: n/2','รอบที่ 2: n/4 = n/2²','รอบที่ k: n/2^k','หยุดเมื่อ n/2^k = 1 → 2^k = n → k = log₂(n)']},note:'QED: จำนวนรอบสูงสุด = log₂(n) → O(log n)'},
+{id:20,level:'hard',topic:'sorting',q:'Quick Sort Recurrence Relation ใน average case คือ?',code:'T(n) = ?',opts:['T(n) = T(n-1) + O(n)','T(n) = 2T(n/2) + O(n)','T(n) = T(n/2) + O(1)','T(n) = T(n-1) + T(1) + O(n)'],ans:1,exp:{title:'Quick Sort Average Recurrence = T(n) = 2T(n/2) + O(n)',steps:['เมื่อ pivot แบ่งสมดุล (ครึ่งต่อครึ่ง)','ปัญหาแบ่งเป็น 2 ส่วน ขนาด n/2 แต่ละส่วน → 2T(n/2)','Partition ใช้เวลา O(n)','แก้ด้วย Master Theorem: T(n) = 2T(n/2) + O(n) → O(n log n)']},note:'Worst case: T(n) = T(n-1) + T(0) + O(n) = T(n-1) + O(n) → O(n²)'},
+{id:21,level:'hard',topic:'searching',q:'Binary Search Iterative code ด้านล่าง มี bug อะไร?',code:'def binary_search(arr, target):\n    low, high = 0, len(arr)\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid\n    return -1',opts:['ไม่มี bug','high ควรเริ่มที่ len(arr)-1 ไม่ใช่ len(arr)','low ควรเริ่มที่ 1','ควรใช้ while low <= high'],ans:0,exp:{title:'Code นี้ถูกต้อง! (Half-open interval style)',steps:['high = len(arr) → ใช้ half-open interval [low, high)','while low < high (ไม่ใช่ <=) ถูกต้องสำหรับ style นี้','mid = (low+high)//2 ✓','ถ้า arr[mid] > target: high = mid (ไม่ใช่ mid-1) ถูกต้อง']},note:'มี 2 style: [low,high] ใช้ high=len-1, while low<=high; หรือ [low,high) ใช้ high=len, while low<high'},
+{id:22,level:'medium',topic:'sorting',q:'Merge Sort ของ array [38, 27, 43, 3] จะแบ่งอย่างไรในขั้นแรก?',code:'arr = [38, 27, 43, 3]',opts:['[38] และ [27, 43, 3]','[38, 27] และ [43, 3]','[3] และ [38, 27, 43]','[27, 38] และ [3, 43]'],ans:1,exp:{title:'Merge Sort แบ่งครึ่งเท่าๆ กัน',steps:['n=4 → mid = 4//2 = 2','ซ้าย: [38, 27] (index 0-1)','ขวา: [43, 3] (index 2-3)','แบ่งต่อ: [38],[27] และ [43],[3] → merge → [27,38],[3,43] → merge → [3,27,38,43]']},note:'Merge Sort ดู index: left=arr[0:n//2], right=arr[n//2:n]'},
+{id:23,level:'medium',topic:'sorting',q:'หลังจาก Quick Sort partition [3,6,8,10,1,2,1] โดยใช้ pivot=1 (ตัวสุดท้าย) array จะเป็นอย่างไร?',code:'arr = [3,6,8,10,1,2,1]\npivot = arr[-1] = 1',opts:['[1,3,6,8,10,2,1]','[1,1,3,6,8,10,2]','[1,2,1,3,6,8,10] (ขึ้นอยู่กับ implementation)','[1,1,2,3,6,8,10]'],ans:2,exp:{title:'Partition ขึ้นกับ Implementation',steps:['Lomuto partition: วาง element ≤ pivot ไปซ้าย','pivot=1, element ≤ 1 มี: 1 (index 4), 1 (index 6)','หลัง partition: [1,1,3,6,8,10,2] แล้ว pivot ที่ถูกต้อง','ผลลัพธ์จะต่างกันตาม implementation แต่ pivot อยู่ตำแหน่งถูกต้อง']},note:'สิ่งสำคัญ: หลัง partition, pivot อยู่ตำแหน่งสุดท้ายใน sorted array'},
+{id:24,level:'easy',topic:'sorting',q:'อะไรคือความแตกต่างระหว่าง Stable กับ Unstable Sort?',code:'',opts:['Stable เร็วกว่า Unstable เสมอ','Stable Sort รักษาลำดับของ element ที่มีค่าเท่ากัน','Stable Sort ใช้ memory น้อยกว่า','Unstable Sort ให้ผลเรียงผิดพลาด'],ans:1,exp:{title:'Stable Sort = รักษาลำดับ element ค่าเท่ากัน',steps:['ถ้ามี a=5 (index 1) และ b=5 (index 3)','Stable Sort: a ยังอยู่ก่อน b ในผลลัพธ์','Unstable Sort: ลำดับของ a,b อาจสลับกัน','Stable: Merge Sort, Insertion Sort, Counting Sort','Unstable: Quick Sort, Heap Sort']},note:'สำคัญเมื่อเรียงตามหลายเกณฑ์ เช่น เรียงชื่อแล้วเรียงอายุ'},
+{id:25,level:'hard',topic:'sorting',q:'Master Theorem: T(n) = 2T(n/2) + O(n) มี solution เท่าไร?',code:'T(n) = aT(n/b) + f(n)\na=2, b=2, f(n)=O(n)',opts:['O(n)','O(n log n)','O(n²)','O(log n)'],ans:1,exp:{title:'Master Theorem Case 2',steps:['a=2, b=2 → n^(log_b a) = n^(log₂ 2) = n^1 = n','f(n) = O(n) = O(n^(log_b a))','→ Case 2 ของ Master Theorem','T(n) = O(n^(log_b a) × log n) = O(n log n)']},note:'Merge Sort และ Quick Sort (average) ทั้งคู่มี recurrence นี้ → O(n log n)'},
+{id:26,level:'medium',topic:'searching',q:'Binary Search Recursive implementation ที่ถูกต้องคือ?',code:'',opts:['def bs(arr, t, l, r):\n  if l > r: return -1\n  m = (l+r)//2\n  if arr[m]==t: return m\n  if arr[m]<t: return bs(arr,t,m+1,r)\n  return bs(arr,t,l,m-1)','def bs(arr, t, l, r):\n  m = (l+r)//2\n  if arr[m]==t: return m\n  if arr[m]<t: return bs(arr,t,m,r)\n  return bs(arr,t,l,m)','def bs(arr,t,l,r):\n  if l==r: return -1\n  m=(l+r)//2\n  return bs(arr,t,m,r)','ทุก option ถูกต้อง'],ans:0,exp:{title:'Binary Search Recursive ที่ถูก',steps:['Base case: l > r → return -1 (สำคัญมาก! ป้องกัน infinite recursion)','คำนวณ mid = (l+r)//2','ถ้าเจอ return m','ถ้า arr[m]<target → ค้นซีกขวา: bs(arr,t,m+1,r)','ถ้า arr[m]>target → ค้นซีกซ้าย: bs(arr,t,l,m-1)']},note:'option B ผิดเพราะ ไม่มี base case l>r, option C ผิดเพราะ return ไม่ถูก'},
+{id:27,level:'medium',topic:'searching',q:'ใน array ขนาด 64 Binary Search ต้องใช้กี่รอบ (worst case)?',code:'n = 64',opts:['6 รอบ (log₂ 64 = 6)','8 รอบ','32 รอบ','64 รอบ'],ans:0,exp:{title:'log₂(64) = 6',steps:['64 → 32 → 16 → 8 → 4 → 2 → 1','นับรอบ: 6 รอบ','2^6 = 64 ✓','สูตร: worst case = ⌈log₂(n)⌉']},note:'จำ: log₂(1)=0, log₂(2)=1, log₂(4)=2, log₂(8)=3, log₂(16)=4, log₂(32)=5, log₂(64)=6'},
+{id:28,level:'hard',topic:'sorting',q:'Quick Sort partition [5,3,8,4,9,1,6,2,7] pivot=7 (ตัวท้าย) ผ่าน Lomuto partition scheme หลัง partition index ของ pivot คือ?',code:'arr = [5,3,8,4,9,1,6,2,7]\npivot = 7, Lomuto scheme',opts:['index 5','index 6','index 7','index 8'],ans:1,exp:{title:'Lomuto Partition Trace',steps:['pivot=7, i=-1, วิ่ง j จาก 0 ถึง 7','j=0: 5<7 → i=0, swap(0,0) → [5,3,8,4,9,1,6,2,7]','j=1: 3<7 → i=1, swap(1,1) → [5,3,8,4,9,1,6,2,7]','j=2: 8≥7 → ข้าม','j=3: 4<7 → i=2, swap(2,3) → [5,3,4,8,9,1,6,2,7]','j=4: 9≥7 → ข้าม','j=5: 1<7 → i=3, swap(3,5) → [5,3,4,1,9,8,6,2,7]','j=6: 6<7 → i=4, swap(4,6) → [5,3,4,1,6,8,9,2,7]','j=7: 2<7 → i=5, swap(5,7) → [5,3,4,1,6,2,9,8,7]','swap pivot: swap(i+1,8) → [5,3,4,1,6,2,7,8,9]','pivot 7 อยู่ index 6']},note:'หลัง partition: element < 7 อยู่ซ้าย, element > 7 อยู่ขวา, 7 อยู่ตำแหน่งถูกต้อง'},
+{id:29,level:'medium',topic:'sorting',q:'Merge Sort ของ [5,2,4,6,1,3] หลังจาก merge pass แรกสุด (merge pairs) ผลลัพธ์คือ?',code:'arr = [5,2,4,6,1,3]\nmerge pairs ขนาด 1',opts:['[2,5,4,6,1,3]','[2,5,4,6,1,3] → merge → [2,4,5,6,1,3]','[2,5],[4,6],[1,3]','[1,2,3,4,5,6]'],ans:2,exp:{title:'Merge Sort Bottom-up: Merge Pairs',steps:['แบ่ง: [5],[2],[4],[6],[1],[3]','Merge คู่: [5]+[2]=[2,5], [4]+[6]=[4,6], [1]+[3]=[1,3]','ผลหลัง pass 1: [2,5,4,6,1,3] (เขียน concat กัน)','Pass 2: merge [2,5]+[4,6]=[2,4,5,6], [1,3] คงเดิม','Pass 3: merge [2,4,5,6]+[1,3]=[1,2,3,4,5,6]']},note:'Bottom-up Merge Sort: ไม่ใช้ recursion, merge runs ขนาด 1,2,4,8,...'},
+{id:30,level:'hard',topic:'searching',q:'Interpolation Search แตกต่างจาก Binary Search อย่างไร?',code:'',opts:['ใช้ได้กับ unsorted array','คาดเดาตำแหน่ง mid ด้วยสูตร interpolation แทน (l+r)/2','เร็วกว่า O(log n) ในทุกกรณี','ต้องการ sorted + uniformly distributed data'],ans:3,exp:{title:'Interpolation Search — ฉลาดกว่า Binary',steps:['สูตร: pos = l + [(target-arr[l])/(arr[r]-arr[l])] × (r-l)','คาดเดาว่า target น่าจะอยู่ตรงไหน (เหมือนค้นในสมุดโทรศัพท์)','ถ้าข้อมูล uniformly distributed: O(log log n)','ถ้าข้อมูลไม่ uniform: O(n) worst case']},note:'ตอบ D ถูกเพราะ A ผิด (ต้อง sorted), B ถูกแต่ไม่ใช่ความแตกต่างหลัก, C ผิด (worst case O(n))'},
+{id:31,level:'easy',topic:'sorting',q:'Selection Sort ทำงานอย่างไร?',code:'',opts:['หา minimum ในส่วนที่เหลือแล้ว swap ไปหน้าสุด','เปรียบเทียบ element ติดกันแล้ว swap','แบ่งครึ่งแล้ว sort แต่ละครึ่ง','เรียงตามหลักตัวเลข'],ans:0,exp:{title:'Selection Sort — หา Min แล้ว Swap',steps:['รอบที่ i: หา minimum ใน arr[i..n-1]','swap minimum กับ arr[i]','arr[0..i] เรียงแล้ว','ทำ n-1 รอบ → เรียงทั้งหมด']},note:'Time: O(n²) ทุก case, Space: O(1) — เหมาะสำหรับสอนแต่ไม่ใช้ใน production'},
+{id:32,level:'medium',topic:'sorting',q:'Insertion Sort มี best case Time Complexity เท่าไร?',code:'',opts:['O(n²)','O(n log n)','O(n)','O(1)'],ans:2,exp:{title:'Insertion Sort Best Case = O(n)',steps:['Best case: array เรียงแล้ว (ascending)','แต่ละ element ไม่ต้อง shift ใดๆ','เพียงแค่เปรียบเทียบ 1 ครั้งต่อ element','n elements → n comparisons → O(n)']},note:'ด้วยเหตุนี้ Insertion Sort จึงดีมากสำหรับ nearly-sorted data'},
+{id:33,level:'medium',topic:'sorting',q:'เรียงลำดับตาม Space Complexity จากน้อยไปมาก',code:'Quick Sort, Merge Sort, Heap Sort',opts:['Heap Sort O(1) < Quick Sort O(log n) < Merge Sort O(n)','Merge Sort O(n) < Quick Sort O(log n) < Heap Sort O(1)','Quick Sort = Heap Sort = O(1) < Merge Sort O(n)','ทั้งหมด O(n)'],ans:0,exp:{title:'Space Complexity เรียงจากน้อย',steps:['Heap Sort: O(1) — เรียง in-place','Quick Sort: O(log n) — recursive call stack depth','Merge Sort: O(n) — ต้องการ auxiliary array','อันดับ: Heap < Quick < Merge']},note:'เหตุผลที่ Merge Sort ใช้ O(n): ต้องมี temp array สำหรับ merge step'},
+{id:34,level:'hard',topic:'searching',q:'ให้ array [1,2,3,...,1000] ค้นหา 999 ด้วย Binary Search ต้องใช้กี่รอบ?',code:'arr = [1,2,...,1000], ค้นหา 999',opts:['9 รอบ','10 รอบ','999 รอบ','500 รอบ'],ans:1,exp:{title:'Binary Search บน 1000 elements',steps:['⌈log₂(1000)⌉ = 10 (เพราะ 2^9=512 < 1000 ≤ 2^10=1024)','Trace: mid=500(499) → 750(749) → 875(874) → 937(936) → 968(967) → 984(983) → 992(991) → 996(995) → 998(997) → 999(998) ✓','ใช้ 10 รอบ','999 อยู่ใกล้ท้าย → ใช้รอบเยอะ']},note:'Worst case สำหรับ n=1000 คือ ⌈log₂(1000)⌉ = 10 รอบ'},
+{id:35,level:'hard',topic:'sorting',q:'ทำไม Comparison-based Sort ถึงไม่มีทางเร็วกว่า O(n log n)?',code:'',opts:['เพราะ computer ช้าเกินไป','Lower bound proof: ต้องการอย่างน้อย log₂(n!) comparisons ซึ่ง = Θ(n log n)','เพราะ algorithm ที่รู้จักทุกตัวช้า','เพราะ array ต้องวน loop อย่างน้อย n ครั้ง'],ans:1,exp:{title:'Comparison Sort Lower Bound = Ω(n log n)',steps:['n! ลำดับที่เป็นไปได้ของ n elements','Decision tree ต้องมี n! leaves','Binary tree สูง h มี ≤ 2^h leaves → 2^h ≥ n!','h ≥ log₂(n!) = Θ(n log n) (จาก Stirling\'s approximation)','→ ทุก comparison sort ต้องการ Ω(n log n) comparisons']},note:'Counting Sort, Radix Sort หลีกเลี่ยงได้เพราะไม่ใช่ comparison-based'},
+{id:36,level:'medium',topic:'searching',q:'Ternary Search คืออะไรและดีกว่า Binary Search ไหม?',code:'',opts:['ดีกว่า Binary Search เสมอ เพราะแบ่ง 3 ส่วน','แบ่ง array เป็น 3 ส่วน → O(log₃ n) แต่จริงๆ ช้ากว่า Binary Search','ใช้ได้กับ unsorted array','เร็วกว่า O(log n)'],ans:1,exp:{title:'Ternary Search — แบ่ง 3 ไม่ได้ดีกว่า',steps:['Ternary: O(log₃ n) ≈ O(0.63 log n) comparisons ต่อ iteration','แต่แต่ละ iteration ทำ 2 comparisons (ไม่ใช่ 1)','รวม: 2 × 0.63 log n = 1.26 log n > log n (Binary)','สรุป: Binary Search ดีกว่าสำหรับ 1D array']},note:'Ternary Search มีประโยชน์สำหรับ Unimodal function optimization'},
+{id:37,level:'easy',topic:'searching',q:'Binary Search ใช้ตัวแปรอะไร?',code:'',opts:['only index','low, high, mid','start, end, pivot','left, right, count'],ans:1,exp:{title:'Binary Search ใช้ low, high, mid',steps:['low = ขอบซ้ายของ search space','high = ขอบขวาของ search space','mid = (low + high) // 2 = จุดกึ่งกลาง','update: ถ้า arr[mid] < target → low = mid+1','update: ถ้า arr[mid] > target → high = mid-1']},note:'ระวัง overflow: mid = low + (high-low)//2 ปลอดภัยกว่า (low+high)//2 ใน language ที่มี integer overflow'},
+{id:38,level:'hard',topic:'sorting',q:'Tim Sort คืออะไรและใช้ใน Python/Java เพราะอะไร?',code:'',opts:['Sorting algorithm ที่เร็วที่สุดในทุกกรณี','Hybrid algorithm ผสม Merge Sort + Insertion Sort เหมาะกับ real-world data','Variation ของ Quick Sort ที่ใช้ random pivot','เป็น O(n) algorithm'],ans:1,exp:{title:'Tim Sort — Hybrid Algorithm',steps:['แบ่ง array เป็น "runs" (subsequences ที่เรียงแล้ว)','Sort แต่ละ run ด้วย Insertion Sort (เร็วสำหรับข้อมูลน้อย)','Merge runs ด้วย Merge Sort','ข้อมูลจริงมักมี runs อยู่แล้ว → O(n) best case','Worst & Average: O(n log n), Space: O(n)']},note:'Python ใช้ Tim Sort ใน sorted() และ list.sort(), Java ใช้ใน Arrays.sort() สำหรับ Object'},
+{id:39,level:'medium',topic:'sorting',q:'ให้ array [64,25,12,22,11] จงหาว่า Selection Sort รอบแรกจะ swap อะไร?',code:'arr = [64, 25, 12, 22, 11]',opts:['swap 64 กับ 25','swap 64 กับ 11 (min ทั้ง array)','swap 25 กับ 12','ไม่ swap เพราะรอบแรกแค่หา min'],ans:1,exp:{title:'Selection Sort รอบที่ 1: หา Min → Swap',steps:['Scan ทั้ง array: min=11 ที่ index 4','swap arr[0] กับ arr[4]: swap 64 กับ 11','array: [11,25,12,22,64]','arr[0]=11 เรียงถูกแล้ว','รอบที่ 2: หา min ใน [25,12,22,64] = 12, swap กับ arr[1]']},note:'Selection Sort ทำ n-1 รอบ แต่ละรอบหา min ใน subarray ที่เหลือ'},
+{id:40,level:'hard',topic:'sorting',q:'Quick Sort ใช้ 3-way partition เพื่อแก้ปัญหาอะไร?',code:'arr = [3,3,3,3,3,3,3,3]  # all same',opts:['แก้ worst case เมื่อ array เรียงแล้ว','แก้กรณีที่มีค่าซ้ำกันจำนวนมาก (many duplicates)','ทำให้เร็วกว่า O(n log n)','ลด space complexity'],ans:1,exp:{title:'3-Way Partition แก้ปัญหา Many Duplicates',steps:['Standard Quick Sort กับ array [3,3,3,3,3,3]: O(n²)','3-way partition แบ่งเป็น: < pivot | == pivot | > pivot','Element ที่เท่ากับ pivot ไม่ต้อง recurse อีก','กรณีทุก element เท่ากัน: O(n) (ดีมาก!)','เรียกว่า Dutch National Flag problem (Dijkstra)']},note:'Java Arrays.sort() ใช้ dual-pivot Quick Sort ซึ่งรวมแนวคิดนี้'},
+{id:41,level:'hard',topic:'searching',q:'Jump Search มี Time Complexity เท่าไรและ optimal jump size เท่าไร?',code:'n = ขนาด array, k = jump size',opts:['O(n/k + k), optimal k = √n → O(√n)','O(log n) เหมือน Binary Search','O(n) เหมือน Linear Search','O(k log n)'],ans:0,exp:{title:'Jump Search = O(√n)',steps:['กระโดดทีละ k: ใช้ n/k jumps','เมื่อข้าม target ทำ Linear Search ย้อนกลับ: k steps','รวม: O(n/k + k)','หา optimal k: derivative = -n/k² + 1 = 0 → k = √n','→ O(n/√n + √n) = O(√n + √n) = O(√n)']},note:'Jump Search อยู่ระหว่าง Linear O(n) และ Binary O(log n) — ใช้เมื่อ backward search แพง'},
+{id:42,level:'medium',topic:'sorting',q:'Heap Sort ใช้ data structure อะไร?',code:'',opts:['Stack','Queue','Binary Heap (Max-Heap)','Binary Search Tree'],ans:2,exp:{title:'Heap Sort ใช้ Binary Max-Heap',steps:['Build Max-Heap: O(n)','ซ้ำ n ครั้ง: swap root (max) กับ element สุดท้าย','Heapify ลง: O(log n) ต่อครั้ง','รวม: O(n log n)','In-place: ไม่ใช้ extra memory']},note:'Max-Heap property: parent ≥ children ทุก node → root = maximum เสมอ'},
+{id:43,level:'hard',topic:'sorting',q:'Radix Sort กับ Counting Sort ต่างกันอย่างไร?',code:'',opts:['ต่างกันที่ time complexity','Radix Sort ใช้ Counting Sort เป็น subroutine เรียงทีละหลัก','Counting Sort ช้ากว่า Radix Sort เสมอ','Radix Sort เรียงตัวอักษร Counting Sort เรียงตัวเลข'],ans:1,exp:{title:'Radix Sort ใช้ Counting Sort เป็น Building Block',steps:['Counting Sort: เรียงตามค่า ใช้ได้เมื่อ k ไม่ใหญ่มาก','Radix Sort: เรียงทีละหลัก โดยใช้ Counting Sort (หรือ Bucket Sort) ต่อหลัก','ทำ d รอบ (d = จำนวนหลัก): d × O(n+k)','ตัวเลข 3 หลัก, k=10: O(3(n+10)) = O(n)']},note:'Radix Sort เหมาะกับ fixed-length keys, Counting Sort เหมาะกับ small range integers'},
+{id:44,level:'medium',topic:'searching',q:'ถ้าต้องค้นหาใน sorted array ซ้ำๆ 1000 ครั้ง วิธีใดดีที่สุด?',code:'n = 10000, queries = 1000',opts:['Linear Search 1000 ครั้ง: O(1000n)','Binary Search 1000 ครั้ง: O(1000 log n)','Sort แล้ว Binary Search: O(n log n + 1000 log n)','Hash Table: O(n) build + O(1000) query'],ans:1,exp:{title:'Array เรียงแล้ว + Binary Search ครั้งละ O(log n)',steps:['Linear 1000 ครั้ง: 1000 × 10000 = 10,000,000 ops','Binary 1000 ครั้ง: 1000 × log(10000) ≈ 1000 × 14 = 14,000 ops','Binary เร็วกว่า 714 เท่า!','ถ้า array ยังไม่เรียง: sort O(n log n) ครั้งเดียว คุ้มมาก']},note:'D ก็ดีมากแต่ต้องใช้ O(n) extra space และ hash function'},
+{id:45,level:'hard',topic:'sorting',q:'ข้อใดถูกเกี่ยวกับ In-place Merge Sort?',code:'',opts:['Merge Sort ปกติ in-place อยู่แล้ว','In-place Merge Sort มีได้แต่ซับซ้อนกว่าและ constant factor สูง','In-place Merge ไม่เป็นไปได้','In-place Merge Sort เร็วกว่า standard Merge Sort'],ans:1,exp:{title:'In-place Merge Sort ทำได้แต่ยาก',steps:['Standard Merge Sort: O(n) extra space สำหรับ merge','In-place merge: possible แต่ซับซ้อน O(n log n) หรือ O(n) time','practical issue: constant factor สูง → ช้ากว่า standard','ในทางปฏิบัติ: ยอม O(n) space เพื่อ simplicity']},note:'Block Merge Sort เป็น theoretical in-place O(n log n) but complex'},
+{id:46,level:'hard',topic:'sorting',q:'Counting Sort จะ fail เมื่อใด?',code:'arr = [1, 2, 3, 1000000]',opts:['เมื่อ array มีจำนวนคู่','เมื่อ range (k) ใหญ่มาก เช่น k=1,000,000 แต่ n=4','เมื่อมี negative numbers เท่านั้น','เมื่อมี duplicate values'],ans:1,exp:{title:'Counting Sort ไม่ดีเมื่อ k >> n',steps:['สำหรับ [1,2,3,1000000]: n=4, k=1,000,000','ต้องสร้าง count array ขนาด 1,000,001','Space: O(k) = O(1M) สำหรับ 4 elements → ไม่คุ้ม','Time: O(n+k) = O(1M) ทั้งที่ n แค่ 4']},note:'Counting Sort ดีเมื่อ k = O(n), แย่เมื่อ k >> n'},
+{id:47,level:'hard',topic:'searching',q:'ต้องการ Binary Search บน array ที่ rotate แล้ว [4,5,6,7,0,1,2] หา 0 ทำอย่างไร?',code:'arr = [4,5,6,7,0,1,2]\nค้นหา 0',opts:['ใช้ Linear Search เท่านั้น','Sort ก่อนแล้วใช้ Binary Search ปกติ','Modified Binary Search: ตรวจสอบว่าซีกไหน sorted แล้วค้น','ใช้ Ternary Search'],ans:2,exp:{title:'Rotated Array Binary Search',steps:['mid = 3, arr[3]=7','ซีกซ้าย [4,5,6,7]: sorted? arr[0]=4 ≤ arr[3]=7 ✓','target=0 อยู่ใน [4,5,6,7] ไหม? 0 < 4 หรือ 0 > 7 → ไม่! ไปซีกขวา','low=4, mid=5, arr[5]=1','ซีกซ้าย [0,1]: arr[4]=0 ≤ arr[5]=1 ✓, 0 ∈ [0,1] → ไปซีกซ้าย','low=4, high=4, arr[4]=0 ✓']},note:'LeetCode 33: Search in Rotated Sorted Array — classic interview problem'},
+{id:48,level:'hard',topic:'sorting',q:'External Sort ใช้เมื่อใดและใช้ algorithm ใด?',code:'file: 100GB data, RAM: 4GB',opts:['ใช้ Quick Sort กับทุก data','External Merge Sort: แบ่งเป็น chunks ที่ fit RAM, sort แต่ละ chunk, merge','ใช้ Radix Sort เพราะเร็วที่สุด','ใช้ Counting Sort เพราะ linear time'],ans:1,exp:{title:'External Sort สำหรับ data ที่ใหญ่กว่า RAM',steps:['ปัญหา: 100GB ไม่พอ fit ใน 4GB RAM','แบ่งเป็น runs 4GB: อ่านเข้า RAM, sort, เขียนออก disk (25 runs)','Merge 25 sorted files: ใช้ k-way merge หรือ tournament tree','Time: O(n log n) แต่ bottleneck คือ disk I/O']},note:'Database systems ใช้ External Sort สำหรับ ORDER BY บน big tables'},
+{id:49,level:'hard',topic:'searching',q:'Exponential Search ใช้เมื่อใดและมี Time Complexity เท่าไร?',code:'',opts:['ใช้กับ unsorted array, O(n)','ใช้กับ sorted unbounded array, O(log n)','ใช้แทน Binary Search, O(1)','ใช้กับ circular array, O(log log n)'],ans:1,exp:{title:'Exponential Search — สำหรับ Unbounded Array',steps:['ปัญหา: ไม่รู้ขนาด array (หรือ infinite/unbounded)','กระโดด: index 1, 2, 4, 8, 16, ... จนเจอ arr[i] > target','Binary Search ใน range [i/2, i]','Time: O(log n) — log n สำหรับหา range + log n สำหรับ Binary Search']},note:'ใช้ใน: searching in sorted unbounded/infinite arrays, ได้เปรียบ Binary Search เมื่อ target อยู่ใกล้ต้น'},
+{id:50,level:'hard',topic:'sorting',q:'คำถามสังเคราะห์: ต้องการเรียงลำดับนักศึกษา 10,000 คน ตาม GPA (0.00-4.00) algorithm ใดดีที่สุด?',code:'n = 10000, GPA range = 0.00 to 4.00\nต้องการ stable, ใช้ memory น้อย',opts:['Quick Sort','Radix Sort บน GPA×100 (integer 0-400)','Merge Sort','Counting Sort บน GPA โดยตรง'],ans:1,exp:{title:'Radix Sort บน GPA×100 = Best Choice',steps:['GPA×100: แปลง 0.00-4.00 เป็น integer 0-400 (range k=401)','Counting Sort: O(n+k) = O(10000+401) = O(10401) ≈ O(n)','แต่ Radix Sort ดีกว่า Counting Sort: ไม่ต้องสร้าง array ขนาด 401','Radix Sort: เรียงหลักหน่วย, สิบ, ร้อย = 3 pass × O(n+10) = O(n)','Stable และเร็วที่สุด','Merge Sort O(n log n) stable แต่ช้ากว่า, Quick Sort ไม่ stable, Counting Sort กินหน่วยความจำ']},note:'สรุป algorithm selection: รู้ range → Radix/Counting; ไม่รู้ range → Merge Sort (stable) หรือ Quick Sort (fast average)'}
+];
+
+let filtered=QUESTIONS.slice();
+let answered={};
+let correctCount=0,wrongCount=0;
+let currentFilter='all';
+
+function setFilter(f){
+  currentFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(f==='all') filtered=QUESTIONS.slice();
+  else if(f==='easy'||f==='medium'||f==='hard') filtered=QUESTIONS.filter(q=>q.level===f);
+  else filtered=QUESTIONS.filter(q=>q.topic===f);
+  answered={};correctCount=0;wrongCount=0;
+  updateStats();
+  renderAll();
+}
+
+function updateStats(){
+  const total=Object.keys(answered).length;
+  document.getElementById('s-current').textContent=total;
+  document.getElementById('s-correct').textContent=correctCount;
+  document.getElementById('s-wrong').textContent=wrongCount;
+  document.getElementById('s-pct').textContent=total>0?Math.round(correctCount/total*100)+'%':'0%';
+  document.getElementById('prog').style.width=(total/filtered.length*100)+'%';
+}
+
+function renderAll(){
+  const area=document.getElementById('quiz-area');
+  area.innerHTML='';
+  filtered.forEach(q=>area.appendChild(renderQuestion(q)));
+}
+
+function renderQuestion(q){
+  const div=document.createElement('div');
+  div.className='question-card';
+  div.id='q-'+q.id;
+  const lmap={easy:'ง่าย',medium:'ปานกลาง',hard:'ยาก'};
+  const lcls={easy:'badge-easy',medium:'badge-medium',hard:'badge-hard'};
+  const tmap={searching:'Searching',sorting:'Sorting'};
+  let html=`<div class="q-meta">
+    <span class="q-num">ข้อ ${q.id}/50</span>
+    <span class="badge ${lcls[q.level]}">${lmap[q.level]}</span>
+    <span class="badge badge-topic">${tmap[q.topic]}</span>
+  </div>
+  <div class="q-text">${q.q}</div>`;
+  if(q.code) html+=`<div class="code-block">${q.code}</div>`;
+  html+=`<div class="options">`;
+  const letters=['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const isDone=answered[q.id]!==undefined;
+    const isCorrect=i===q.ans;
+    const isChosen=answered[q.id]===i;
+    let cls='opt';
+    if(isDone){
+      cls+=' disabled';
+      if(isCorrect) cls+=' correct';
+      else if(isChosen) cls+=' wrong';
+    }
+    html+=`<div class="${cls}" onclick="answer(${q.id},${i})">
+      <div class="opt-letter">${letters[i]}</div>
+      <div class="opt-text">${o}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+  if(answered[q.id]!==undefined){
+    const e=q.exp;
+    html+=`<div class="explanation">
+      <h4>${answered[q.id]===q.ans?'✓ ถูกต้อง! ':'✗ ผิด — '} ${e.title}</h4>`;
+    if(e.steps) e.steps.forEach((s,i)=>{ html+=`<div class="step"><div class="step-num">${i+1}</div><div>${s}</div></div>`; });
+    if(q.note) html+=`<p style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary);font-size:12px;color:var(--color-text-secondary)">${q.note}</p>`;
+    html+=`</div>`;
+  }
+  div.innerHTML=html;
+  return div;
+}
+
+function answer(qid,choice){
+  if(answered[qid]!==undefined) return;
+  const q=QUESTIONS.find(x=>x.id===qid);
+  answered[qid]=choice;
+  if(choice===q.ans) correctCount++; else wrongCount++;
+  updateStats();
+  const card=document.getElementById('q-'+qid);
+  card.innerHTML='';
+  card.appendChild(renderQuestion(q));
+  card.querySelector('.explanation')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+renderAll();
+</script>
